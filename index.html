@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0a0a07"><title>Kör Kat — Backrooms</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath fill='%23f7c833' d='M1 49h48L25 2z'/%3E%3Cpath stroke='%23171713' stroke-width='4' fill='none' d='M13 41h8v-7h7v-7h6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=7">
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="worn" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".46" numOctaves="3" stitchTiles="stitch" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 -3 -3 0 7.8" result="grain"/><feComposite in="SourceGraphic" in2="grain" operator="in"/></filter>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 3.6v16.8L20 12z" fill="currentColor"/></symbol>
+<symbol id="group" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.25"/><path d="M2 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M16 7v7m-3.5-3.5h7"/></symbol>
+<symbol id="enter" viewBox="0 0 24 24"><path d="M12 4h8v16h-8M2 12h13m-5-5 5 5-5 5"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path d="m10 2-.6 2.6L7 5.7 4.4 5 2.2 9l2.2 2v2l-2.2 2 2.2 4 2.6-.7 2.4 1.1.6 2.6h4l.6-2.6 2.4-1.1 2.6.7 2.2-4-2.2-2v-2l2.2-2-2.2-4-2.6.7-2.4-1.1L14 2z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9 9a3 3 0 1 1 4 2.8c-1 .45-1 1-1 2m0 3h.01"/></symbol>
+<symbol id="audio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="head" viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 0 1 18 0v4M3 13h4v8H5q-2 0-2-2zm18 0h-4v8h2q2 0 2-2z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="torch" viewBox="0 0 24 24"><path d="M5 3h14v5l-4 4v9H9v-9L5 8zm0 5h14m-7 6v2"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="7" width="13" height="15" rx="2"/><path d="M5 17H3V2h13v2"/></symbol>
+<symbol id="runner" viewBox="0 0 24 24"><circle cx="15" cy="4" r="2"/><path d="m4 12 3-4 5-1 4 5h4m-8-5-3 7 6 3v5m-7-7-2 4H2"/></symbol>
+</defs></svg>
+<div id="cover"></div><canvas id="game" hidden></canvas><div id="damage"></div>
+<div id="gameui" hidden>
+ <div class="loc"><b id="floor">B7</b><span><strong id="location"></strong><small id="objective">Merdiveni bul</small><small id="pursuers"></small></span></div>
+ <div class="timer"><span id="time">00:00</span><button class="square" aria-label="Menü" id="pausebtn"><svg><use href="#pause"/></svg></button></div>
+ <div id="status"></div><div id="toast"></div><div id="center">·</div><div id="team"></div>
+ <div id="health"><span id="lives"></span><div class="stam"><svg><use href="#runner"/></svg><span><i id="energy"></i></span></div></div>
+ <div class="keys"><kbd>Q</kbd> İz sür &nbsp; <kbd>M</kbd> Harita &nbsp; <kbd>F</kbd> Fener</div>
+ <div id="touch"><div id="joy"><i></i></div><button id="sprint"><svg><use href="#runner"/></svg></button><button id="light"><svg><use href="#torch"/></svg></button><button id="mapBtn">M</button><button id="gps">Q</button></div>
+ <div id="mapPanel" hidden><div class="row"><h3 id="mapTitle">Kat planı</h3><button id="closemap">✕</button></div><canvas id="map" width="520" height="560"></canvas><p><span class="yellow">▲ Sen</span>　<span class="cyan">■ Sığınak</span>　<span class="green">■ Çıkış</span></p></div>
+</div>
+<div id="film"></div>
+<div id="shell">
+ <i class="edge tl"></i><i class="edge tr"></i><i class="edge bl"></i><i class="edge br"></i>
+ <header><div class="rec"><i></i>KAYIT <span id="tape">00:00:00</span></div><div class="tools"><button id="sound" title="Sesi kapat / aç" aria-label="Sesi kapat / aç" class="square"><svg><use href="#audio"/></svg></button><button id="fullscreen" class="square" title="Tam ekran" aria-label="Tam ekran"><svg><use href="#full"/></svg></button></div></header>
+ <main id="menu">
+ <div class="identity"><div class="eyebrow"><span class="stripes"></span>BACKROOMS</div>
+ <h1>KÖR KAT</h1><div class="tag"><span>7 KAT</span><i></i><span>28 TAKİPÇİ</span><i></i><span>1 ÇIKIŞ</span></div></div>
+ <nav>
+ <button class="action gold" id="solo"><svg><use href="#play"/></svg>TEK OYNA<svg><use href="#go"/></svg></button>
+ <button class="action" id="host"><svg><use href="#group"/></svg>ODA OLUŞTUR<svg><use href="#go"/></svg></button>
+ <button class="action" id="join"><svg><use href="#enter"/></svg>ODAYA KATIL<svg><use href="#go"/></svg></button>
+ </nav>
+ <div class="extras"><button id="options"><svg><use href="#gear"/></svg>AYARLAR</button><span></span><button id="how"><svg><use href="#help"/></svg>NASIL OYNANIR?</button></div>
+ </main>
+ <div id="panel" hidden></div>
+ <footer><span><svg><use href="#head"/></svg>Kulaklık önerilir</span><span class="cam"><b>CAM 07</b> <i></i> BODRUM</span></footer>
+</div><div id="flashnote" role="status"></div>
+<script src="vendor/three.min.js"></script><script src="vendor/peerjs.min.js"></script>
+<script src="world.js?v=7"></script><script src="textures.js?v=7"></script><script src="software.js?v=7"></script><script src="render.js?v=7"></script>
+<script src="audio.js?v=7"></script><script src="room.js?v=7"></script><script src="game.js?v=7"></script></body></html>
